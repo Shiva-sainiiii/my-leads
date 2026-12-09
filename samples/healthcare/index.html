@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Website</title>
+<meta name="description" content="Unisex salon & makeup studio – haircut, grooming, bridal makeup, facial. WhatsApp par appointment book karein.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="brand" data-bind="name">Your Salon</a>
+    <nav class="links" id="links">
+      <a href="#services">Services</a><a href="#about">About</a><a href="#prices">Prices</a>
+      <a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-gold nav-cta" href="#book">Book Now</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal" id="heroTag"></p>
+    <h1 class="reveal">Look Good.<br><em>Feel Confident.</em></h1>
+    <p class="lead reveal">Haircut, grooming, bridal makeup aur skin care – sab ek hi jagah. Apni pasand ka look pao, expert hands ke saath.</p>
+    <div class="cta reveal">
+      <a class="btn btn-gold" id="heroWa" target="_blank" rel="noopener">Book on WhatsApp</a>
+      <a class="btn btn-line" id="heroCall">Call Now</a>
+    </div>
+    <ul class="chips reveal"><li>Men &amp; Women</li><li>Bridal Makeup</li><li>Hygienic</li></ul>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Our Services</span><h2>Aapke liye sab kuch</h2></div>
+    <div class="grid3" id="svcGrid"></div>
+    <p class="also reveal" id="also"></p>
+  </div>
+</section>
+
+<section class="section dark" id="about">
+  <div class="wrap about">
+    <div class="about-img reveal"><img id="aboutImg" alt="Salon interior" loading="lazy"></div>
+    <div class="about-txt reveal">
+      <span class="kicker">Why Choose Us</span>
+      <h2>Style, hygiene aur <em>bharosa</em></h2>
+      <p>Hum chahte hain ki har customer salon se muskurate hue jaye. Saaf-suthra mahaul, trained team aur transparent pricing – yahi hamari pehchaan hai.</p>
+      <ul class="why" id="why"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="prices">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Price List</span><h2>Clear &amp; fair pricing</h2></div>
+    <div class="tabs reveal" id="tabs"></div>
+    <ul class="plist reveal" id="plist"></ul>
+    <p class="note">* Prices sample hain – final rate stylist/service ke hisaab se alag ho sakta hai.</p>
+  </div>
+</section>
+
+<section class="section cream" id="gallery">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Gallery</span><h2>Hamara kaam, hamari jagah</h2></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="section dark" id="book">
+  <div class="wrap book">
+    <div class="reveal">
+      <span class="kicker">Appointment</span>
+      <h2>Slot book karein, <em>WhatsApp par</em></h2>
+      <p>Form bhariye – aapka message seedha WhatsApp par khul jayega. Hum jaldi confirm kar denge.</p>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <label>Aapka naam<input id="fName" type="text" placeholder="Naam likhiye" required></label>
+      <label>Service
+        <select id="fSvc"></select>
+      </label>
+      <div class="row2">
+        <label>Date<input id="fDate" type="date" required></label>
+        <label>Time
+          <select id="fTime">
+            <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>01:00 PM</option>
+            <option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option>
+            <option>06:00 PM</option><option>07:00 PM</option>
+          </select>
+        </label>
+      </div>
+      <p class="err" id="fErr"></p>
+      <button class="btn btn-gold" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <span class="kicker">Visit Us</span>
+      <h2>Salon par aaiye</h2>
+      <ul class="info">
+        <li><b>Address</b><span id="addr"></span></li>
+        <li><b>Phone</b><a id="phoneA"></a></li>
+        <li><b>Timings</b><span id="hours"></span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-gold" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-dark" id="igBtn" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="map reveal"><iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap"><span data-bind="name"></span> • <span id="fcity"></span> • © <span id="yr"></span></div>
+</footer>
+
+<a class="fab fab-wa" id="fabWa" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg>
+</a>
+<div class="lightbox" id="lb"><img id="lbImg" alt=""><button id="lbX" aria-label="Close">×</button></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
