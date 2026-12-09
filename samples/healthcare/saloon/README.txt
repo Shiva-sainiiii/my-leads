@@ -1,9 +1,24 @@
-SALON WEBSITE – KAISE USE KAREIN
-================================
-1) Zip extract karo. 'index.html' double-click karo – website khul jayegi (internet on hona chahiye, photos/fonts online se aate hain).
-2) Salon ka naam, number, address, prices, photos badalne ke liye SIRF  js/config.js  kholo aur "👈" wali lines edit karo.
-   - WhatsApp number format: 91 + 10 digit (bina + aur space)  -> 919876543210
-   - Apni photo lagani ho to 'img' folder banao, photo wahan rakho, aur config mein  "img/photo.jpg"  likho.
-3) Free hosting: Netlify Drop / Vercel / GitHub Pages par poora folder upload karo.
-4) Photos: Unsplash (free license). Agar koi photo na khule to config.js mein Unsplash se dusri photo ka ID daal do:
-   U("PHOTO_ID")  – photo ka ID Unsplash page ke URL ke end mein hota hai.
+SALON WEBSITE — PREMIUM REDESIGN
+
+HOW TO PREVIEW
+1. Extract the ZIP.
+2. Open salon/index.html in Chrome, or deploy the salon folder to Vercel/Netlify.
+3. Internet is required for Google Fonts, Unsplash photos, Google Maps and WhatsApp links.
+
+IMPORTANT — UPDATE BEFORE SHOWING TO A CLIENT
+Open js/config.js and replace:
+- name, city, phone, phoneLink and whatsapp
+- address and mapQuery
+- instagram URL and opening hours
+- sample prices and service descriptions
+- image URLs with the salon's own photos if available
+
+WHATSAPP FORMAT
+whatsapp must contain country code + number only, e.g. 91XXXXXXXXXX (no + or spaces).
+phoneLink must contain + and country code, e.g. +919XXXXXXXXX.
+
+NOTES
+- Appointment form opens a pre-filled WhatsApp message. It does not store bookings online.
+- Price list is sample content and should be confirmed with the salon.
+- Images are remote Unsplash demo images; replace them with client-approved salon photos for the final live site.
+- The design is responsive for desktop, tablet and mobile.

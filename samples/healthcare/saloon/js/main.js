@@ -1,6 +1,7 @@
 (function(){
   const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const wa = (msg='') => `https://wa.me/${CFG.whatsapp}${msg ? '?text=' + encodeURIComponent(msg) : ''}`;
+  const safeImg = (img, src, alt) => { img.alt = alt || ''; img.loading = 'lazy'; img.onerror = () => { img.style.display = 'none'; img.parentElement.classList.add('image-missing'); }; img.src = src; return img; };
 
   /* basic text */
   document.title = `${CFG.name} | ${CFG.tagline} – ${CFG.city}`;
@@ -8,7 +9,8 @@
   $('#heroTag').textContent = `${CFG.tagline} • ${CFG.city}`;
   $('#fcity').textContent = CFG.city;
   $('#yr').textContent = new Date().getFullYear();
-  $('#heroBg').style.backgroundImage = `url("${CFG.img.hero}")`;
+  safeImg($('#heroImg'), CFG.img.hero, 'Salon styling and hair care');
+  safeImg($('#heroSmall'), CFG.img.heroSmall, 'Makeup and beauty styling');
   const hello = `Hi ${CFG.name}! Mujhe appointment book karni hai.`;
   ['#heroWa','#waBtn','#fabWa'].forEach(s => $(s).href = wa(hello));
   $('#heroCall').href = `tel:${CFG.phoneLink}`;
@@ -19,14 +21,13 @@
   $('#map').src = `https://maps.google.com/maps?q=${encodeURIComponent(CFG.mapQuery)}&output=embed`;
   $('#also').textContent = CFG.alsoOffer;
 
-  /* image fallback (agar Unsplash image na khule to dark placeholder dikhe) */
-  const safeImg = (img, src, alt) => { img.alt = alt || ''; img.loading = 'lazy'; img.onerror = () => { img.style.display = 'none'; }; img.src = src; return img; };
+  /* image fallback */
   safeImg($('#aboutImg'), CFG.img.about, 'Salon interior');
 
   /* services */
   $('#svcGrid').innerHTML = CFG.services.map((s, i) => `
     <article class="card reveal" style="transition-delay:${(i%3)*90}ms">
-      <img alt="${s.t}" loading="lazy" onerror="this.style.display='none'" src="${s.img}">
+      <span class="card-index">0${i+1} / SERVICE</span><img alt="${s.t}" loading="lazy" onerror="this.style.display='none'" src="${s.img}">
       <div class="card-b"><h3>${s.t}</h3><p>${s.d}</p></div>
     </article>`).join('');
 
@@ -51,7 +52,7 @@
   const lb = $('#lb');
   $('#gal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#lbImg').src = CFG.img.gallery[b.dataset.i].replace(/w=\d+/, 'w=1800'); lb.classList.add('on'); });
   lb.addEventListener('click', () => lb.classList.remove('on'));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('on'); burger.classList.remove('on'); links.classList.remove('on'); } });
 
   /* booking form -> WhatsApp */
   const dt = $('#fDate'); const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
