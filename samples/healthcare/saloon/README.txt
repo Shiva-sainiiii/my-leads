@@ -1,4 +1,4 @@
-SALON WEBSITE — PREMIUM REDESIGN
+SALON WEBSITE
 
 HOW TO PREVIEW
 1. Extract the ZIP.
@@ -22,3 +22,6 @@ NOTES
 - Price list is sample content and should be confirmed with the salon.
 - Images are remote Unsplash demo images; replace them with client-approved salon photos for the final live site.
 - The design is responsive for desktop, tablet and mobile.
+
+- Animations: intro scissors cut, split-text headings, scroll reveals, parallax, tilt cards, custom cursor, marquees. All switch off automatically for visitors with "reduce motion" turned on.
+- Edit marquee words, "also available" list and the why-us points in js/config.js too.

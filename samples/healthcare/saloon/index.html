@@ -1,49 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Salon Name | Unisex Salon & Makeup Studio</title>
-<meta name="description" content="Premium unisex salon and makeup studio in Rohtak. Hair, grooming, bridal makeup and skin care. Book your appointment on WhatsApp.">
-<meta name="theme-color" content="#171411">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Salon Name | Unisex Salon & Makeup Studio, Rohtak</title>
+<meta name="description" content="Unisex salon and makeup studio in Rohtak. Haircuts, colour, grooming, facials and bridal makeup. Book your slot on WhatsApp.">
+<meta name="theme-color" content="#2a0d17">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="nav" id="nav"><div class="wrap nav-in">
-<a href="#home" class="brand" data-bind="name">Your Salon Name</a>
-<nav class="links" id="links"><a href="#services">Services</a><a href="#about">Our Story</a><a href="#prices">Pricing</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
-<a class="btn btn-gold nav-cta" href="#book">Book an appointment <span>↗</span></a>
-<button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span></button>
-</div></header>
-<main>
-<section class="hero" id="home"><div class="hero-glow"></div><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow reveal"><span class="eyebrow-dot"></span><span id="heroTag">UNISEX SALON & MAKEUP STUDIO · ROHTAK</span></p>
-<h1 class="reveal">Your style.<br><em>Your signature.</em></h1>
-<p class="lead reveal">A little time for yourself. Thoughtful hair, beauty and grooming experiences — made around the way you want to feel.</p>
-<div class="cta reveal"><a class="btn btn-gold" id="heroWa" target="_blank" rel="noopener">Book on WhatsApp <span>↗</span></a><a class="btn btn-line" id="heroCall">Call the salon</a></div>
-<div class="hero-proof reveal"><div class="proof-mark">✳</div><p><strong>Good hair days start here.</strong><span>Men · Women · Bridal</span></p></div>
+
+<!-- Intro: scissors cut the screen open -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-half top"></div>
+  <div class="loader-half bot"></div>
+  <div class="loader-mid">
+    <p class="loader-name" data-bind="name"></p>
+    <div class="loader-track">
+      <div class="loader-cut"></div>
+      <svg class="sc loader-sc" viewBox="0 0 64 40" width="64" height="40"><use href="#scissors"/></svg>
+    </div>
+  </div>
 </div>
-<div class="hero-visual reveal"><div class="hero-image-main"><img id="heroImg" alt="Professional salon styling experience"></div><div class="image-note"><span class="note-star">✳</span><span>THE ART OF<br><b>FEELING GOOD</b></span></div><div class="hero-image-small"><img id="heroSmall" alt="Beauty and makeup styling"></div><div class="vertical-label">BEAUTY • CARE • CONFIDENCE</div></div>
-</div><div class="hero-bottom wrap"><span>01 — A BETTER SALON EXPERIENCE</span><span>SCROLL TO EXPLORE ↓</span></div></section>
 
-<section class="intro-strip"><div class="wrap strip-inner"><span>HAIR</span><i>✳</i><span>SKIN</span><i>✳</i><span>MAKEUP</span><i>✳</i><span>GROOMING</span><i>✳</i><span>BRIDAL</span></div></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="scissors">
+      <g class="sc-a"><circle cx="8" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 19 L62 20 L13 21Z" fill="currentColor"/></g>
+      <g class="sc-b"><circle cx="8" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 19 L62 20 L13 21Z" fill="currentColor"/></g>
+      <circle cx="24" cy="20" r="2" fill="#2a0d17"/>
+    </g>
+  </defs>
+</svg>
 
-<section class="section services-section" id="services"><div class="wrap"><div class="section-head reveal"><div><span class="kicker">01 / WHAT WE DO</span><h2>Made to bring out<br><em>your best.</em></h2></div><p>From everyday refreshes to your most special occasions, find the right service for your style.</p></div><div class="grid3" id="svcGrid"></div><p class="also reveal" id="also"></p></div></section>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"><span id="cursorTxt"></span></div>
 
-<section class="section about-section" id="about"><div class="wrap about"><div class="about-visual reveal"><img id="aboutImg" alt="Welcoming salon interior" loading="lazy"><div class="about-stamp"><span>✳</span><b>CARE IN<br>EVERY DETAIL</b></div></div><div class="about-txt reveal"><span class="kicker">02 / A LITTLE ABOUT US</span><h2>More than a look.<br><em>A feeling.</em></h2><p>We believe a salon visit should feel like your time, your style and your space. Our team brings together thoughtful service, attention to detail and a welcoming experience for every guest.</p><ul class="why" id="why"></ul><a class="text-link" href="#book">Come say hello <span>↗</span></a></div></div></section>
+<header class="nav" id="nav"><div class="wrap nav-in">
+  <a href="#home" class="brand" data-bind="name">Your Salon Name</a>
+  <nav class="links" id="links"><a href="#services">Services</a><a href="#about">About</a><a href="#prices">Prices</a><a href="#gallery">Our work</a><a href="#contact">Find us</a></nav>
+  <a class="btn btn-fill nav-cta" href="#book" data-magnetic>Book a slot</a>
+  <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span></button>
+</div></header>
 
-<section class="section pricing-section" id="prices"><div class="wrap"><div class="section-head reveal"><div><span class="kicker">03 / THE MENU</span><h2>Good care, clear<br><em>pricing.</em></h2></div><p>Explore our sample service menu. Get in touch for a personalised recommendation or package.</p></div><div class="price-panel reveal"><div class="tabs" id="tabs"></div><ul class="plist" id="plist"></ul></div><p class="note">* Sample prices for demonstration. Please confirm final pricing with the salon.</p></div></section>
+<main>
+<section class="hero" id="home">
+  <svg class="hair" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M-20 560 C 200 380, 380 760, 620 540 S 1020 320, 1240 470"/>
+    <path pathLength="1" d="M-20 610 C 220 440, 400 800, 640 590 S 1040 380, 1240 520"/>
+    <path pathLength="1" d="M-20 660 C 240 500, 420 840, 660 640 S 1060 440, 1240 570"/>
+  </svg>
+  <div class="hero-glow"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="eyebrow-dot"></span><span id="heroTag">UNISEX SALON & MAKEUP STUDIO · ROHTAK</span></p>
+      <h1 data-split>Sharp cuts.<br>Soft <em>glow.</em></h1>
+      <p class="lead reveal" style="--d:.5s">Hair, skin, makeup and grooming for men and women, all under one roof. Walk in, sit down, and we'll take it from there.</p>
+      <div class="cta reveal" style="--d:.65s"><a class="btn btn-fill" id="heroWa" target="_blank" rel="noopener" data-magnetic>Book on WhatsApp</a><a class="btn btn-line" id="heroCall" data-magnetic>Call us</a></div>
+      <div class="hero-proof reveal" style="--d:.8s"><span class="proof-line"></span><p>Men · Women · Bridal</p></div>
+    </div>
+    <div class="hero-visual" id="heroVis">
+      <div class="hv hv-main" style="--depth:1"><div class="hero-arch clip"><img id="heroImg" alt="Stylist at work in the salon"></div></div>
+      <div class="hv hv-small" style="--depth:2.2"><div class="hero-circle clip" style="--d:.25s"><img id="heroSmall" alt="Makeup being applied"></div></div>
+      <a class="hv badge" href="#book" style="--depth:1.6" aria-label="Book an appointment">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#circ">WALK-INS WELCOME • BOOK ON WHATSAPP • </textPath></text></svg>
+        <span class="badge-arrow">→</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-bottom wrap"><span>Rohtak · Open 7 days</span><span class="scroll-cue"><i></i>Scroll</span></div>
+</section>
 
-<section class="section gallery-section" id="gallery"><div class="wrap"><div class="section-head reveal"><div><span class="kicker">04 / THE LOOKBOOK</span><h2>A glimpse of<br><em>the details.</em></h2></div><p>Beautiful details, fresh styles and the little moments that make you feel your best.</p></div><div class="gal" id="gal"></div></div></section>
+<div class="cutline" id="cutline" aria-hidden="true">
+  <div class="cut-track"><div class="cut-base"></div><div class="cut-done"></div>
+    <svg class="sc cut-sc" viewBox="0 0 64 40" width="56" height="35"><use href="#scissors"/></svg></div>
+</div>
 
-<section class="booking-section" id="book"><div class="wrap book"><div class="booking-copy reveal"><span class="kicker">05 / YOUR NEXT VISIT</span><h2>Ready for a little<br><em>you time?</em></h2><p>Tell us what you have in mind. Choose a service and preferred slot — your booking request will open directly in WhatsApp.</p><div class="booking-detail"><span>✳</span><div><b>Easy appointment booking</b><small>Choose your service. We’ll confirm availability.</small></div></div></div>
-<form class="form reveal" id="form" novalidate><div class="form-top"><span>BOOK A VISIT</span><span>✳</span></div><label>Your name<input id="fName" type="text" placeholder="Enter your name" required></label><label>Choose a service<select id="fSvc"></select></label><div class="row2"><label>Preferred date<input id="fDate" type="date" required></label><label>Preferred time<select id="fTime"><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>01:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option><option>06:00 PM</option><option>07:00 PM</option></select></label></div><p class="err" id="fErr"></p><button class="btn btn-gold" type="submit">Send booking request <span>↗</span></button><small class="form-note">No online payment required. We’ll confirm your slot.</small></form></div></section>
+<section class="marquee" aria-hidden="true"><div class="mq" id="mq" data-dir="-1"></div></section>
 
-<section class="section contact-section" id="contact"><div class="wrap contact"><div class="reveal"><span class="kicker">06 / FIND US</span><h2>We’d love to<br><em>see you.</em></h2><p class="contact-intro">Drop by for a visit or get in touch to plan your next appointment.</p><ul class="info"><li><span>ADDRESS</span><b id="addr"></b></li><li><span>CALL US</span><a id="phoneA"></a></li><li><span>OPENING HOURS</span><b id="hours"></b></li></ul><div class="cta"><a class="btn btn-gold" id="waBtn" target="_blank" rel="noopener">WhatsApp us ↗</a><a class="btn btn-outline-dark" id="igBtn" target="_blank" rel="noopener">Instagram ↗</a></div></div><div class="map reveal"><iframe id="map" title="Salon location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-caption"><span>✳</span><b>YOUR SALON, YOUR TIME.</b></div></div></div></section>
+<section class="section services-section" id="services"><div class="wrap">
+  <div class="section-head"><div><span class="kicker reveal">What we do</span><h2 data-split>From a quick <em>trim</em><br>to a full <em>bridal look.</em></h2></div><p class="reveal">Six things people come to us for the most. The full list is right below.</p></div>
+  <div class="grid3" id="svcGrid"></div>
+  <div class="also-mq" aria-label="Also available"><div class="mq mq-small" id="alsoMq" data-dir="1"></div></div>
+</div></section>
+
+<section class="section about-section" id="about"><div class="wrap about">
+  <div class="about-visual"><div class="about-img clip" data-parallax="0.06"><img id="aboutImg" alt="Inside the salon" loading="lazy"></div><div class="sticky-note reveal" style="--d:.5s">Bring a reference photo.<br>We love those.</div></div>
+  <div class="about-txt"><span class="kicker reveal">About us</span><h2 data-split>A salon where<br><em>nobody rushes</em> you.</h2>
+  <p class="reveal">Come with a photo, an idea, or no idea at all. We'll talk it through, tell you honestly what suits you, and take our time getting it right.</p>
+  <ul class="why" id="why"></ul><a class="text-link reveal" href="#book">Book your visit <span>→</span></a></div>
+</div></section>
+
+<section class="section pricing-section" id="prices"><div class="wrap">
+  <div class="section-head"><div><span class="kicker reveal">The menu</span><h2 data-split>Prices,<br><em>upfront.</em></h2></div><p class="reveal">No surprises at the counter. Final price can change with hair length and products, so just ask when you book.</p></div>
+  <div class="price-panel reveal"><div class="tabs" id="tabs"><span class="tab-pill" id="pill"></span></div><ul class="plist" id="plist"></ul></div>
+  <p class="note">* Demo prices. Replace with the salon's real rates in js/config.js.</p>
+</div></section>
+
+<section class="section gallery-section" id="gallery"><div class="wrap">
+  <div class="section-head"><div><span class="kicker reveal">Our work</span><h2 data-split>Recent<br><em>looks.</em></h2></div><p class="reveal">Tap any photo to see it bigger.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="booking-section" id="book"><div class="wrap book">
+  <div class="booking-copy"><span class="kicker reveal">Book a slot</span><h2 data-split>Pick a time,<br><em>we'll confirm.</em></h2><p class="reveal">Fill this in and WhatsApp opens with everything already typed out. No payment, no sign-up.</p><div class="booking-detail reveal"><span class="dot-live"></span><div><b>We reply on WhatsApp</b><small>During opening hours, usually quickly.</small></div></div></div>
+  <form class="form reveal" id="form" novalidate>
+    <div class="form-top"><span>Book a visit</span></div>
+    <label>Your name<input id="fName" type="text" placeholder="Enter your name" required></label>
+    <label>Service<select id="fSvc"></select></label>
+    <div class="row2"><label>Date<input id="fDate" type="date" required></label><label>Time<select id="fTime"><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>01:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option><option>06:00 PM</option><option>07:00 PM</option></select></label></div>
+    <p class="err" id="fErr"></p>
+    <button class="btn btn-fill" id="fBtn" type="submit" data-magnetic><b>Send on WhatsApp</b></button>
+    <small class="form-note">No online payment. We'll confirm your slot.</small>
+  </form>
+</div></section>
+
+<section class="section contact-section" id="contact"><div class="wrap contact">
+  <div><span class="kicker reveal">Find us</span><h2 data-split>Come<br><em>say hi.</em></h2><p class="contact-intro reveal">Walk-ins are welcome, but a booked slot means no waiting.</p>
+  <ul class="info reveal"><li><span>Address</span><b id="addr"></b></li><li><span>Call</span><a id="phoneA"></a></li><li><span>Hours</span><b id="hours"></b></li></ul>
+  <div class="cta reveal"><a class="btn btn-fill" id="waBtn" target="_blank" rel="noopener" data-magnetic>WhatsApp us</a><a class="btn btn-outline-dark" id="igBtn" target="_blank" rel="noopener" data-magnetic>Instagram</a></div></div>
+  <div class="map reveal"><iframe id="map" title="Salon location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
 </main>
-<footer class="foot"><div class="wrap foot-inner"><a class="brand" href="#home" data-bind="name"></a><span>Made with care in <b id="fcity"></b> · © <span id="yr"></span></span><a href="#home">BACK TO TOP ↑</a></div></footer>
+
+<footer class="foot"><div class="wrap foot-inner"><a class="brand" href="#home" data-bind="name"></a><span><span id="fcity"></span> · © <span id="yr"></span></span><a href="#home">Back to top ↑</a></div></footer>
+
 <a class="fab fab-wa" id="fabWa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></a>
-<div class="lightbox" id="lb"><img id="lbImg" alt="Salon gallery enlarged"><button id="lbX" aria-label="Close gallery">×</button></div>
+
+<div class="lightbox" id="lb"><img id="lbImg" alt="Salon gallery enlarged"><span class="lb-count" id="lbCount"></span><button class="lb-x" id="lbX" aria-label="Close">×</button><button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">←</button><button class="lb-nav lb-next" id="lbNext" aria-label="Next">→</button></div>
+
 <script src="js/config.js"></script><script src="js/main.js"></script>
-</body></html>
+</body>
+</html>
