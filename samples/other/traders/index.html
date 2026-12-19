@@ -1,229 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shree Harsiddh Traders</title>
-<meta name="claude:search" content="Website for an Indian spice exporter and importer. Browse a catalogue of whole spices, powders, seeds and blends, open a product for specifications, and send a quote or sample enquiry. Mint and teal theme with white rounded cards, search, category chips, certificates, export terms and a contact form. Also known as a B2B spice export company site.">
+<meta name="claude:search" content="Website for an Indian spice exporter and importer. Browse a catalogue of whole spices, powders, seeds and blends, open a product for specifications, and send a quote or sample enquiry. Warm cream and burnt saffron design with arch-shaped photos, a scrolling spice ticker, animated headline, export route and contact form. Also known as a B2B spice export company site.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: white page, mint panels with a rounded top-left corner, white rounded cards on mint, teal accents; phones get a bottom tab bar (same language as the cafe menu reference). */
+/* Layout: warm cream page, stacked rounded "sheets" that overlap each other (no hard lines), arch-shaped photography, saffron ticker, one dark roast sheet for export. */
 :root{
-  --bg:#ffffff; --surface:#ffffff; --panel:#a2d9ca; --panel-2:#c9ebe1;
-  --ink:#10201d; --muted:#4a5f5a; --line:#d6e6e1;
-  --teal:#009787; --btn:#00796b; --on-btn:#ffffff; --teal-text:#00796b;
-  --amber-bg:#fff1cf; --amber-ink:#7a4e00; --footer:#0b3d37; --on-footer:#d9f0ea;
-  --shadow:0 2px 14px rgba(16,48,42,.10);
-  --font:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --bg:#FFFDF9; --sand:#F7F0E6; --surface:#FFFFFF; --line:#E5E0D8;
+  --ink:#1F1812; --body:#574C43; --muted:#7A6E63;
+  --accent:#D95D1E; --accent-ink:#B84712; --btn:#C4521A; --btn-hover:#B84712; --on-btn:#FFFFFF;
+  --chip:#FBE9DC; --chip-ink:#8A3A0B;
+  --marq-bg:#D95D1E; --marq-ink:#FFF8F0;
+  --night:#1F1812; --night-ink:#F6EDE2; --night-muted:#C9BBAA; --night-line:#3A2F26; --night-card:#2A2019;
+  --sp1:#B87A00; --sp2:#B3261E; --sp3:#4F7A34; --sp4:#1F1812; --sp5:#8A4B22;
+  --shadow:0 1px 2px rgba(31,24,18,.06),0 10px 28px rgba(31,24,18,.08);
+  --shadow-up:0 2px 4px rgba(31,24,18,.08),0 18px 40px rgba(31,24,18,.16);
+  --fd:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fb:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0d1a18; --surface:#152a26; --panel:#16342e; --panel-2:#1d443c;
-    --ink:#e7f3f0; --muted:#9fb8b1; --line:#27443d;
-    --teal:#3fc9b5; --btn:#2fbba7; --on-btn:#03231f; --teal-text:#56d6c3;
-    --amber-bg:#3a2c0b; --amber-ink:#f3cf7a; --footer:#081a17; --on-footer:#b9d6cf;
-    --shadow:0 2px 14px rgba(0,0,0,.35); color-scheme:dark;
+    --bg:#17110D; --sand:#1E1611; --surface:#261D16; --line:#3A2F26;
+    --ink:#F6EDE2; --body:#CDBFAF; --muted:#A99B8B;
+    --accent:#F0803F; --accent-ink:#F5A06A; --btn:#F08A4B; --btn-hover:#FFA267; --on-btn:#1F1812;
+    --chip:#3A2616; --chip-ink:#F7B98C; --marq-bg:#F0803F; --marq-ink:#1F1812;
+    --night:#0F0B08; --night-card:#1B1410;
+    --sp1:#F2B632; --sp2:#F26B5E; --sp3:#8FC06A; --sp4:#F6EDE2; --sp5:#D9966A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35); --shadow-up:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.5);
+    color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0d1a18; --surface:#152a26; --panel:#16342e; --panel-2:#1d443c;
-  --ink:#e7f3f0; --muted:#9fb8b1; --line:#27443d;
-  --teal:#3fc9b5; --btn:#2fbba7; --on-btn:#03231f; --teal-text:#56d6c3;
-  --amber-bg:#3a2c0b; --amber-ink:#f3cf7a; --footer:#081a17; --on-footer:#b9d6cf;
-  --shadow:0 2px 14px rgba(0,0,0,.35); color-scheme:dark;
+  --bg:#17110D; --sand:#1E1611; --surface:#261D16; --line:#3A2F26;
+  --ink:#F6EDE2; --body:#CDBFAF; --muted:#A99B8B;
+  --accent:#F0803F; --accent-ink:#F5A06A; --btn:#F08A4B; --btn-hover:#FFA267; --on-btn:#1F1812;
+  --chip:#3A2616; --chip-ink:#F7B98C; --marq-bg:#F0803F; --marq-ink:#1F1812;
+  --night:#0F0B08; --night-card:#1B1410;
+  --sp1:#F2B632; --sp2:#F26B5E; --sp3:#8FC06A; --sp4:#F6EDE2; --sp5:#D9966A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35); --shadow-up:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.5);
+  color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;padding-bottom:84px;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
-img{display:block}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--body);font-family:var(--fb);font-size:16px;line-height:1.6;padding-bottom:88px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:inherit}
-h1,h2,h3{line-height:1.15;text-wrap:balance}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);color:var(--ink);line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.band{padding-block:48px}
-.panel{background:var(--panel);border-top-left-radius:40px;color:var(--ink)}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-text)}
-.panel .eyebrow{color:#0b4b43}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel .eyebrow{color:var(--teal-text)}}
-:root[data-theme="dark"] .panel .eyebrow{color:var(--teal-text)}
-h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-top:6px}
-.lead{max-width:62ch;color:var(--muted);margin-top:10px}
-.panel .lead{color:#27433d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel .lead{color:var(--muted)}}
-:root[data-theme="dark"] .panel .lead{color:var(--muted)}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.sheet{position:relative;border-radius:36px 36px 0 0;margin-top:-36px;padding-block:72px 100px}
+.sheet.cream{background:var(--bg)} .sheet.sandbg{background:var(--sand)}
+.sheet.night{background:var(--night);color:var(--night-muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+h2{font-size:clamp(30px,4.6vw,48px);font-weight:800;margin-top:10px}
+.lead{max-width:60ch;margin-top:14px;font-size:17px}
+.night h2,.night h3{color:var(--night-ink)}
+.night .eyebrow{color:#F5A06A}
+
+/* motion primitives */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms)}
+@supports (animation-timeline:view()){
+  .rv{animation:rise linear forwards;animation-timeline:view();animation-range:entry 0% cover 26%}
+}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;background:var(--btn);color:var(--on-btn);text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.ghost{background:var(--surface);color:var(--teal-text);box-shadow:inset 0 0 0 2px var(--teal)}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;background:var(--btn);color:var(--on-btn);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--btn-hover);transform:translateX(-101%);transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(184,71,18,.28)}
+.btn:hover::before{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost:hover{color:var(--bg)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14.5px}
+.night .btn.ghost{color:var(--night-ink);box-shadow:inset 0 0 0 1.5px var(--night-ink)}
+.night .btn.ghost::before{background:var(--night-ink)}
+.night .btn.ghost:hover{color:var(--night)}
 
-/* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);box-shadow:0 1px 0 var(--line)}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.logo{width:38px;height:38px;border-radius:12px;background:var(--btn);color:var(--on-btn);display:grid;place-items:center}
-.brand b{display:block;font-weight:900;font-size:17px;line-height:1.1}
-.brand small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
-nav.links{margin-left:auto;display:none;gap:4px}
-nav.links a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--muted)}
-nav.links a:hover,nav.links a.on{color:var(--teal-text);background:var(--panel-2)}
-.top .btn{margin-left:auto;min-height:40px;padding:0 16px;font-size:14px}
-@media (min-width:900px){nav.links{display:flex}.top .btn{margin-left:8px}body{padding-bottom:0}.tabbar{display:none!important}}
+/* header: no border line at all, a soft shadow only once scrolled */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);transition:box-shadow .3s}
+header.top.scrolled{box-shadow:0 8px 24px rgba(31,24,18,.10)}
+.bar{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:17px;letter-spacing:-.02em;position:relative}
+.logo::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.bt b{display:block;font-family:var(--fd);font-weight:800;font-size:18px;color:var(--ink);line-height:1.05;letter-spacing:-.02em}
+.bt small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+nav.links{margin-left:auto;display:none;gap:2px}
+nav.links a{position:relative;padding:8px 14px;text-decoration:none;font-weight:500;color:var(--body)}
+nav.links a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav.links a:hover::after,nav.links a.on::after{transform:scaleX(1)}
+nav.links a.on{color:var(--ink)}
+.bar .btn{margin-left:auto}
+@media (min-width:900px){nav.links{display:flex}.bar .btn{margin-left:10px}body{padding-bottom:0}.tabbar{display:none!important}}
+@media (max-width:479px){.bt small{display:none}.bt b{font-size:17px}}
 
 /* hero */
-.hero{padding-block:36px 56px}
-.hero .wrap{display:grid;gap:32px;align-items:center}
-.hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.02em}
-.hero p.lead{font-size:18px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.fact{background:var(--surface);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);min-width:0}
-.fact b{display:block;font-size:20px;font-weight:900;color:var(--teal-text);font-variant-numeric:tabular-nums}
-.fact span{font-size:12.5px;color:var(--muted)}
-.hero .pic{aspect-ratio:5/4;border-radius:28px;border-top-left-radius:80px;box-shadow:var(--shadow)}
-.hero .stick{position:absolute;left:16px;bottom:16px;right:16px;max-width:300px;background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);font-size:14px;z-index:3}
-.hero .stick b{display:block}
-@media (min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.hero{padding-block:30px 100px;position:relative;z-index:0}
+.hero-grid{display:grid;gap:44px;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.08fr .92fr;gap:60px}.hero{padding-block:56px 110px}}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--chip);color:var(--chip-ink);font-size:13.5px;font-weight:700}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(40px,7vw,82px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-top:20px}
+.swap{display:block;height:1.05em;overflow:hidden;position:relative}
+.h1b{display:block}
+@media (max-width:479px){
+  .cta .btn{padding:0 20px;font-size:15px}
+  .numbers{gap:14px 24px}.numbers b{font-size:27px}
+}
+.swap-in{display:block;animation:swap 14s infinite}
+.swap-in i{display:block;height:1.05em;line-height:1.05;font-style:normal}
+.swap-in i:nth-child(1),.swap-in i:nth-child(6){color:var(--sp1)}
+.swap-in i:nth-child(2){color:var(--sp2)} .swap-in i:nth-child(3){color:var(--sp3)}
+.swap-in i:nth-child(4){color:var(--sp4)} .swap-in i:nth-child(5){color:var(--sp5)}
+@keyframes swap{
+  0%,15%{transform:translateY(0)} 20%,35%{transform:translateY(-1.05em)}
+  40%,55%{transform:translateY(-2.1em)} 60%,75%{transform:translateY(-3.15em)}
+  80%,95%{transform:translateY(-4.2em)} 100%{transform:translateY(-5.25em)}
+}
+.hero .lead{font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.numbers{display:flex;flex-wrap:wrap;gap:18px 36px;margin-top:36px}
+.numbers div{min-width:0}
+.numbers b{display:block;font-family:var(--fd);font-weight:800;font-size:34px;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.numbers span{font-size:13.5px;color:var(--muted)}
 
-/* pictures with designed fallback */
-.pic{position:relative;overflow:hidden;background:radial-gradient(circle at 28% 22%,var(--c1,#2c8c7d),var(--c2,#0b4b43))}
-.pic::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px);background-size:16px 16px;opacity:.8}
+.vis{position:relative;width:100%;max-width:470px;margin-inline:auto;padding:0 16px 16px 0}
+.arch-bg{position:absolute;top:16px;left:16px;right:0;bottom:0;border:2px dashed var(--accent);border-radius:999px 999px 30px 30px;opacity:.55}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 30px 30px;box-shadow:var(--shadow-up)}
+.orb{position:absolute;width:86px;height:86px;z-index:4}
+.orb .bob{width:100%;height:100%;animation:bob 5s ease-in-out infinite}
+.orb .pic{width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);box-shadow:var(--shadow-up)}
+.o1{left:-8px;top:12%} .o1 .bob{animation-delay:-1s}
+.o2{right:0;top:36%} .o2 .bob{animation-delay:-2.5s}
+.o3{left:-6px;bottom:30%} .o3 .bob{animation-delay:-4s}
+@media (min-width:900px){.o1{left:-26px}.o3{left:-22px}.o2{right:-14px}.orb{width:96px;height:96px}}
+@supports (animation-timeline:scroll()){
+  @keyframes drift{to{transform:translateY(-60px)}}
+  .o1,.o3{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  .o2{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 700px;--k:1}
+}
+.stamp{position:absolute;right:-6px;top:-18px;width:108px;height:108px;z-index:5}
+.stamp .ring{transform-origin:60px 60px;animation:spin 20s linear infinite}
+.stamp text{font-family:var(--fd);font-weight:700;font-size:10.5px;fill:var(--ink);letter-spacing:.06em}
+.stamp circle.bg{fill:var(--bg)} .stamp circle.core{fill:var(--accent)}
+.stamp .sh{font-family:var(--fd);font-weight:800;font-size:17px;fill:#fff;letter-spacing:-.02em}
+.note{position:absolute;left:-4px;bottom:0;z-index:5;max-width:250px;background:var(--surface);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-up);font-size:14px;line-height:1.4}
+.note b{display:block;color:var(--ink);font-family:var(--fd);font-size:15px}
+@media (min-width:900px){.note{left:-30px;bottom:18px}}
+
+/* ticker */
+.marq{background:var(--marq-bg);color:var(--marq-ink);overflow:hidden;white-space:nowrap;padding-block:16px;position:relative;z-index:1}
+.track{display:inline-flex;animation:mq 46s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.grp{display:inline-flex}
+.grp span{font-family:var(--fd);font-weight:700;font-size:clamp(20px,3vw,30px);letter-spacing:-.01em;display:inline-flex;align-items:center}
+.grp span::after{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55;margin-inline:30px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* certificates */
+.certs{padding-block:34px 90px;position:relative;z-index:0}
+.certs .wrap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.certs p{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:14.5px;transition:transform .2s,border-color .2s}
+.chip svg{color:var(--accent)}
+.certs .chip:hover{transform:translateY(-2px);border-color:var(--accent)}
+
+/* pictures */
+.pic{position:relative;overflow:hidden;background:radial-gradient(circle at 28% 22%,var(--c1,#C8772E),var(--c2,#6B3A12))}
+.pic::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px);background-size:16px 16px}
 .pic::before{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;color:#fff;font-weight:700;font-size:15px;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.35)}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;z-index:2}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);z-index:2}
 .pic img.ok{opacity:1}
 
-/* trust strip */
-.certs{padding-block:26px;border-bottom:1px solid var(--line)}
-.certs .wrap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
-.certs p{font-size:13px;font-weight:700;color:var(--muted);margin-right:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--panel-2);color:var(--ink);font-weight:500;font-size:14px}
-.chip svg{color:var(--teal-text)}
-
 /* products */
-.search{position:relative;margin-top:22px;max-width:520px}
-.search input{width:100%;height:52px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 44px 0 4px;font:inherit;font-size:17px;color:var(--ink);border-radius:0}
-.search input::placeholder{color:#3b514c}
-.search input:focus{outline:none;border-bottom-color:var(--teal)}
-.search svg{position:absolute;right:6px;top:15px;color:var(--teal-text);width:22px;height:22px}
-.cats{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
+.search{position:relative;margin-top:26px;max-width:540px}
+.search input{width:100%;height:56px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:0 56px 0 24px;font:inherit;font-size:17px;color:var(--ink);box-shadow:var(--shadow)}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search svg{position:absolute;right:20px;top:17px;width:22px;height:22px;color:var(--accent)}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:20px 2px 8px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cats button{white-space:nowrap;padding:9px 16px;border-radius:999px;font-weight:500;color:#1d3a34}
-.cats button[aria-pressed="true"]{background:var(--surface);font-weight:900;color:var(--ink);box-shadow:var(--shadow)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cats button{color:var(--muted)}}
-:root[data-theme="dark"] .cats button{color:var(--muted)}
-.grid{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
-@media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}}
-.card{display:flex;flex-direction:column;text-align:left;background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;min-width:0}
-.card:hover{transform:translateY(-3px)}
-.card .pic{aspect-ratio:4/3.1}
-.card .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card .r1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.card h3{font-size:16px;font-weight:700}
-.grade{flex:none;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--amber-bg);color:var(--amber-ink);white-space:nowrap}
-.card .sub{font-size:13px;color:var(--muted)}
-.card .r2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font-size:13px}
-.card .q{font-weight:900;color:#0a7d33;font-size:15px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card .q{color:#74e29b}}
-:root[data-theme="dark"] .card .q{color:#74e29b}
-.card .moq{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
-.empty{grid-column:1/-1;background:var(--surface);border-radius:14px;padding:28px;text-align:center}
-.empty .btn{margin-top:14px}
+.cats button{white-space:nowrap;padding:10px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:500;color:var(--body);transition:background .25s,color .25s,transform .2s}
+.cats button:hover{transform:translateY(-2px)}
+.cats button[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--on-btn);font-weight:700}
+.grid{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+@media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:22px}}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;min-width:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-up);border-color:transparent}
+.card .pic{aspect-ratio:4/3.2}
+.card:hover .pic img{transform:scale(1.08)}
+.card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:18px;font-weight:700;letter-spacing:-.015em}
+.card .sub{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.card .sub::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.grade{display:inline-block;width:fit-content;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--chip-ink);white-space:nowrap}
+.card .r2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;font-size:13px}
+.card .q{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent-ink);font-size:15px}
+.card .q svg{width:16px;height:16px;transition:transform .3s}
+.card:hover .q svg{transform:translateX(5px)}
+.card .moq{color:var(--muted)}
+.empty{grid-column:1/-1;background:var(--surface);border-radius:20px;padding:34px;text-align:center}
+.empty .btn{margin-top:16px}
 
-/* detail drawer */
-.scrim{position:fixed;inset:0;background:rgba(5,25,21,.55);opacity:0;visibility:hidden;transition:opacity .3s;z-index:80}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--surface);z-index:90;transform:translateX(100%);visibility:hidden;transition:transform .35s ease,visibility .35s;overflow-y:auto;overscroll-behavior:contain}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,12,6,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:80}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--surface);z-index:90;transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s;overflow-y:auto;overscroll-behavior:contain}
 body.open .scrim{opacity:1;visibility:visible}
 body.open .drawer{transform:none;visibility:visible}
-.drawer .pic{aspect-ratio:16/10}
-.dbar{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:12px;z-index:4}
-.dbar button{width:42px;height:42px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow);color:var(--teal-text)}
-.dbody{padding:20px max(20px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
-.dbody h2{font-size:28px;margin:0}
+.drawer .pic{aspect-ratio:16/10;border-radius:0 0 32px 32px}
+.dbar{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;z-index:4}
+.dbar button{width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow);color:var(--ink)}
+.dbody{padding:24px max(22px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px))}
+.dbody h2{font-size:30px;margin:0}
 .dbody .local{color:var(--muted);margin-top:2px}
-.dbody p.desc{margin-top:14px;color:var(--muted)}
-dl.specs{margin-top:18px;border-top:1px solid var(--line)}
-dl.specs div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dbody p.desc{margin-top:14px}
+dl.specs{margin-top:20px}
+dl.specs div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
 dl.specs dt{color:var(--muted)}
-dl.specs dd{font-weight:500;min-width:0}
-.dcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.also{margin-top:26px}
-.also h3{font-size:18px;font-weight:700;margin-bottom:12px}
+dl.specs dd{font-weight:500;color:var(--ink);min-width:0}
+.dcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.also{margin-top:28px}
+.also h3{font-size:20px;margin-bottom:12px}
 .rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.rail button{flex:none;width:150px;scroll-snap-align:start;text-align:left;border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
-.rail .pic{aspect-ratio:1/1;border-radius:14px}
-.rail span{display:block;font-size:14px;font-weight:500;padding:8px 4px 4px}
+.rail button{flex:none;width:150px;scroll-snap-align:start;text-align:left}
+.rail .pic{aspect-ratio:1/1;border-radius:18px}
+.rail button:hover .pic img{transform:scale(1.08)}
+.rail span{display:block;font-size:14px;font-weight:500;color:var(--ink);padding:8px 2px 2px}
 
 /* quality */
-.two{display:grid;gap:28px;margin-top:28px}
-@media (min-width:900px){.two{grid-template-columns:1fr 1fr;gap:40px}}
-.steps{list-style:none;display:grid;gap:12px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;background:var(--panel-2);border-radius:14px;padding:14px}
-.steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--btn);color:var(--on-btn);display:grid;place-items:center;font-weight:900}
-.steps b{display:block}
-.steps span{color:var(--muted);font-size:15px}
-.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
-.tests div{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px}
-.tests svg{color:var(--teal-text)}
-h3.sub-h{font-size:20px;font-weight:700;margin-top:6px}
-
-/* export */
-.info{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:6px 18px;margin-top:14px}
-.info div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.two{display:grid;gap:36px;margin-top:34px}
+@media (min-width:900px){.two{grid-template-columns:1fr 1fr;gap:56px}}
+h3.sub-h{font-size:22px;font-weight:700}
+.steps{list-style:none;position:relative;margin-top:20px;display:grid;gap:14px}
+.steps .line{position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.steps .line i{display:block;height:100%;background:var(--accent);transform-origin:top}
+@supports (animation-timeline:view()){
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .steps .line i{animation:grow linear both;animation-timeline:view();animation-range:cover 18% cover 62%}
+}
+.steps li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--fd);font-weight:800;position:relative;z-index:1}
+.steps b{display:block;font-family:var(--fd);font-size:18px;color:var(--ink);margin-top:8px}
+.steps span.d{color:var(--body);font-size:15.5px}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:16px}
+.tests div{display:flex;gap:9px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:15px;background:var(--surface);color:var(--ink);transition:transform .25s,border-color .25s}
+.tests div:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tests svg{color:var(--accent)}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 20px;margin-top:14px}
+.info div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
 .info div:last-child{border-bottom:0}
 .info dt{color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips .chip{background:var(--surface);box-shadow:var(--shadow)}
-#export .pic{aspect-ratio:4/3;border-radius:22px;border-top-left-radius:60px;box-shadow:var(--shadow)}
+.info dd{color:var(--ink);min-width:0}
 
-/* gallery + about */
-.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
-@media (min-width:700px){.gal{grid-template-columns:repeat(3,1fr)}}
-.gal figure{position:relative;border-radius:14px;overflow:hidden}
-.gal .pic{aspect-ratio:4/3}
-.gal figcaption{position:absolute;left:8px;bottom:8px;z-index:3;background:var(--surface);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:500}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-.stats div{background:var(--panel-2);border-radius:14px;padding:14px;min-width:0}
-.stats b{display:block;font-size:24px;font-weight:900;color:var(--teal-text);font-variant-numeric:tabular-nums}
+/* export (dark sheet) */
+.night .info{background:var(--night-card);border-color:var(--night-line)}
+.night .info div{border-color:var(--night-line)}
+.night .info dt{color:var(--night-muted)} .night .info dd{color:var(--night-ink)}
+.night .lead{color:var(--night-muted)}
+.route{display:flex;align-items:center;gap:14px;margin-top:30px;padding:20px 20px;border:1px solid var(--night-line);border-radius:20px;background:var(--night-card)}
+.rt-node{display:grid;justify-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--night-ink);text-align:center;min-width:70px}
+.rt-node span{width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 2.4s infinite}
+.rt-line{flex:1;position:relative;height:2px;min-width:40px;background:repeating-linear-gradient(90deg,var(--night-muted) 0 8px,transparent 8px 16px);opacity:.9}
+.ship{position:absolute;top:-11px;left:0;width:24px;height:24px;border-radius:7px;background:var(--accent);box-shadow:0 0 0 6px rgba(240,128,63,.2);animation:sail 5.5s cubic-bezier(.5,0,.5,1) infinite}
+.ship::after{content:"";position:absolute;inset:6px 4px;border-radius:2px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 5px);opacity:.85}
+@keyframes sail{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 24px);opacity:0}}
+#export .pic{aspect-ratio:4/4.4;border-radius:999px 999px 28px 28px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.night .chip{background:var(--night-card);border-color:var(--night-line);color:var(--night-ink)}
+.night .chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* about + gallery */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.stats div{background:var(--sand);border-radius:18px;padding:16px;min-width:0}
+.stats b{display:block;font-family:var(--fd);font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--muted)}
-.about p{color:var(--muted);margin-top:12px;max-width:60ch}
-.about .pic{aspect-ratio:1/1;border-radius:22px;border-top-left-radius:60px}
+.about p.t{margin-top:14px;max-width:58ch}
+.about .pic.a{aspect-ratio:4/5;border-radius:30px 30px 999px 999px;box-shadow:var(--shadow-up)}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:12px;margin-top:26px}
+.gal figure{position:relative;border-radius:20px;overflow:hidden;min-width:0}
+.gal figure:first-child{grid-column:span 2;grid-row:span 2}
+.gal .pic{position:absolute;inset:0}
+.gal figure:hover .pic img{transform:scale(1.08)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;z-index:3;background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500;transform:translateY(8px);opacity:.0;transition:.3s}
+.gal figure:hover figcaption,.gal figure:focus-within figcaption{transform:none;opacity:1}
+@media (hover:none){.gal figcaption{opacity:1;transform:none}}
+@media (min-width:700px){.gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:190px}}
 
 /* enquiry */
-form.enq{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:20px;display:grid;gap:14px;min-width:0}
-.f2{display:grid;gap:14px}
+form.enq{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:24px;display:grid;gap:16px;min-width:0}
+.f2{display:grid;gap:16px}
 @media (min-width:600px){.f2{grid-template-columns:1fr 1fr}}
-label{display:grid;gap:5px;font-size:14px;font-weight:500;min-width:0}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px;width:100%;min-width:0}
-textarea{min-height:96px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
-.qty{display:grid;grid-template-columns:1fr 90px;gap:8px}
-.result{background:var(--panel-2);border-radius:14px;padding:16px;display:grid;gap:10px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--ink);min-width:0}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;width:100%;min-width:0;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,93,30,.15)}
+.qty{display:grid;grid-template-columns:1fr 92px;gap:8px}
+.result{background:var(--chip);border-radius:16px;padding:18px;display:grid;gap:12px;animation:rise .5s both}
 .result pre{white-space:pre-wrap;font:inherit;font-size:14.5px;color:var(--ink)}
-.contact{display:grid;gap:12px;align-content:start}
+.result .note2{font-size:13px;color:var(--chip-ink)}
+.contact{display:grid;gap:14px;align-content:start}
 .contact .info{margin-top:0}
 .contact .info div{grid-template-columns:90px 1fr}
-.note{font-size:13px;color:#27433d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .note{color:var(--muted)}}
-:root[data-theme="dark"] .note{color:var(--muted)}
+.contact p.fine{font-size:13.5px;color:var(--muted)}
 
-footer{background:var(--footer);color:var(--on-footer);padding-block:30px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer.foot{background:var(--night);color:var(--night-muted);border-radius:36px 36px 0 0;margin-top:-36px;position:relative;padding-block:56px 40px;font-size:14.5px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer .big{font-family:var(--fd);font-weight:800;font-size:clamp(26px,4vw,40px);color:var(--night-ink);letter-spacing:-.03em;margin-bottom:26px}
 
-/* floating whatsapp + tab bar */
-.wa{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(98px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:40;text-decoration:none}
-.wa svg{width:26px;height:26px}
-@media (min-width:900px){.wa{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;justify-content:space-around;background:var(--surface);border-top-left-radius:30px;border-top-right-radius:30px;box-shadow:0 -4px 20px rgba(0,0,0,.18);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.tabbar a{display:grid;justify-items:center;gap:2px;padding:4px 14px;text-decoration:none;font-size:11.5px;font-weight:500;color:var(--muted)}
-.tabbar svg{width:26px;height:26px}
-.tabbar a.on{color:var(--teal-text);font-weight:700}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.wa{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3);z-index:40;text-decoration:none}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#1faa59;animation:wave 2.6s infinite;z-index:-1}
+@keyframes wave{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+.wa svg{width:27px;height:27px}
+@media (min-width:900px){.wa{bottom:calc(26px + env(safe-area-inset-bottom,0px))}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;justify-content:space-around;background:var(--surface);border-top-left-radius:28px;border-top-right-radius:28px;box-shadow:0 -6px 26px rgba(31,24,18,.16);padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.tabbar a{display:grid;justify-items:center;gap:3px;padding:6px 16px;border-radius:18px;text-decoration:none;font-size:11.5px;font-weight:500;color:var(--muted);transition:background .25s,color .25s}
+.tabbar svg{width:25px;height:25px}
+.tabbar a.on{color:var(--accent-ink);background:var(--chip);font-weight:700}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .track{animation:none!important}
+}
 </style>
+</head>
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
@@ -231,16 +350,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></symbol>
 </svg>
 
-<header class="top">
-  <div class="wrap">
+<header class="top" id="top">
+  <div class="wrap bar">
     <a class="brand" href="#home" aria-label="Shree Harsiddh Traders home">
-      <span class="logo"><svg class="i" style="width:22px;height:22px"><use href="#i-leaf"/></svg></span>
-      <span><b>Shree Harsiddh Traders</b><small>SPICE EXPORT &amp; IMPORT</small></span>
+      <span class="logo">SH</span>
+      <span class="bt"><b>Shree Harsiddh</b><small>Traders &middot; Spice export</small></span>
     </a>
     <nav class="links" aria-label="Main">
       <a href="#home" data-s="home">Home</a>
@@ -250,33 +370,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <a href="#about" data-s="about">About</a>
       <a href="#contact" data-s="contact">Contact</a>
     </nav>
-    <a class="btn" href="#contact">Get quote</a>
+    <a class="btn sm" href="#contact">Get quote</a>
   </div>
 </header>
 
 <main>
-<section id="home" class="hero panel">
-  <div class="wrap">
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Farm to container</p>
-      <h1>Premium Indian spices, shipped to your port.</h1>
-      <p class="lead">Whole spices, powders and seeds sourced directly from growers and mandis, lab tested, export packed and delivered on FOB, CIF or CFR terms.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Get a quote</a>
+      <p class="pill in" style="--i:0"><span class="dot"></span>Indian spice exporters</p>
+      <h1 class="in" style="--i:1" aria-label="Indian spices, from farm to your port"><span class="swap" aria-hidden="true"><span class="swap-in"><i>Turmeric</i><i>Chilli</i><i>Cardamom</i><i>Pepper</i><i>Cumin</i><i>Turmeric</i></span></span><span aria-hidden="true" class="h1b">from Indian farms to your port.</span></h1>
+      <p class="lead in" style="--i:2">Whole spices, powders and seeds bought direct from growers and mandis, lab tested, export packed and shipped on FOB, CIF or CFR terms.</p>
+      <div class="cta in" style="--i:3">
+        <a class="btn" href="#contact">Get a quote <svg class="i"><use href="#i-arrow"/></svg></a>
         <a class="btn ghost" href="#products">Browse products</a>
       </div>
-      <div class="facts">
-        <div class="fact"><b>25+</b><span>Countries served</span></div>
-        <div class="fact"><b>12</b><span>Core products</span></div>
-        <div class="fact"><b>FCL &amp; LCL</b><span>Container loads</span></div>
+      <div class="numbers in" style="--i:4">
+        <div><b data-count="25" data-suf="+">25+</b><span>Countries served</span></div>
+        <div><b data-count="12">12</b><span>Core products</span></div>
+        <div><b data-count="1000" data-suf=" MT">1,000 MT</b><span>Monthly capacity</span></div>
       </div>
     </div>
-    <div style="position:relative">
-      <div class="pic" data-label="Spices" style="--c1:#e0a30c;--c2:#8a4a00" id="heroPic"></div>
-      <div class="stick"><b>Free samples on request</b>Send us your spec and we will courier a 250 g sample.</div>
+    <div class="vis in" style="--i:2">
+      <div class="arch-bg"></div>
+      <div class="arch pic" id="heroPic"></div>
+      <div class="orb o1"><div class="bob"><div class="pic" id="orb1"></div></div></div>
+      <div class="orb o2"><div class="bob"><div class="pic" id="orb2"></div></div></div>
+      <div class="orb o3"><div class="bob"><div class="pic" id="orb3"></div></div></div>
+      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+        <circle class="bg" cx="60" cy="60" r="58"/>
+        <g class="ring"><text><textPath href="#circ" textLength="262" lengthAdjust="spacing">FARM TO CONTAINER &#8226; LAB TESTED &#8226; </textPath></text></g>
+        <circle class="core" cx="60" cy="60" r="24"/>
+        <text class="sh" x="60" y="66" text-anchor="middle">SH</text>
+      </svg>
+      <div class="note"><b>Free samples on request</b>Send your spec and we courier a 250 g sample.</div>
     </div>
   </div>
 </section>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <section class="certs" aria-label="Certifications">
   <div class="wrap">
@@ -290,13 +423,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </section>
 
-<section id="products" class="band panel">
+<section id="products" class="sheet sandbg">
   <div class="wrap">
-    <p class="eyebrow">Catalogue</p>
-    <h2>Our products</h2>
-    <p class="lead">Tap any product for grades, packing and minimum order. Need something that is not listed? Ask us, we source on request.</p>
+    <p class="eyebrow rv">Catalogue</p>
+    <h2 class="rv">Our products</h2>
+    <p class="lead rv">Tap a product for grades, packing and minimum order. Need something that is not listed? We source on request.</p>
     <div class="search">
-      <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search products</label>
+      <label for="q" class="sr">Search products</label>
       <input id="q" type="search" placeholder="Search turmeric, cumin, Kerala..." autocomplete="off">
       <svg class="i"><use href="#i-search"/></svg>
     </div>
@@ -305,25 +438,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </section>
 
-<section id="quality" class="band">
+<section id="quality" class="sheet cream">
   <div class="wrap">
-    <p class="eyebrow">Quality &amp; certificates</p>
-    <h2>Tested before it is packed</h2>
-    <p class="lead">Every lot is cleaned, graded and sampled. A lab report goes with the shipment documents.</p>
+    <p class="eyebrow rv">Quality &amp; certificates</p>
+    <h2 class="rv">Tested before it is packed</h2>
+    <p class="lead rv">Every lot is cleaned, graded and sampled. A lab report travels with the shipping documents.</p>
     <div class="two">
       <div>
-        <h3 class="sub-h">From farm to container</h3>
-        <ol class="steps" style="margin-top:14px">
-          <li><div><b>Sourcing</b><span>Direct buying from farmers and APMC mandis in each growing region.</span></div></li>
-          <li><div><b>Cleaning &amp; sorting</b><span>Machine cleaning, sieving and colour sorting to the agreed grade.</span></div></li>
-          <li><div><b>Lab testing</b><span>Sample from every lot is tested before loading.</span></div></li>
-          <li><div><b>Packing</b><span>Food grade bags, labelled with lot number and date.</span></div></li>
-          <li><div><b>Shipping &amp; documents</b><span>Container loading, fumigation and full export paperwork.</span></div></li>
+        <h3 class="sub-h rv">From farm to container</h3>
+        <ol class="steps">
+          <span class="line" aria-hidden="true"><i></i></span>
+          <li class="rv"><span class="n">1</span><div><b>Sourcing</b><span class="d">Direct buying from farmers and APMC mandis in each growing region.</span></div></li>
+          <li class="rv"><span class="n">2</span><div><b>Cleaning &amp; sorting</b><span class="d">Machine cleaning, sieving and colour sorting to the agreed grade.</span></div></li>
+          <li class="rv"><span class="n">3</span><div><b>Lab testing</b><span class="d">A sample from every lot is tested before loading.</span></div></li>
+          <li class="rv"><span class="n">4</span><div><b>Packing</b><span class="d">Food grade bags, labelled with lot number and date.</span></div></li>
+          <li class="rv"><span class="n">5</span><div><b>Shipping &amp; documents</b><span class="d">Container loading, fumigation and complete export paperwork.</span></div></li>
         </ol>
       </div>
       <div>
-        <h3 class="sub-h">What we test</h3>
-        <div class="tests">
+        <h3 class="sub-h rv">What we test</h3>
+        <div class="tests rv">
           <div><svg class="i"><use href="#i-check"/></svg>Moisture</div>
           <div><svg class="i"><use href="#i-check"/></svg>Aflatoxin</div>
           <div><svg class="i"><use href="#i-check"/></svg>Pesticide residue</div>
@@ -331,8 +465,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
           <div><svg class="i"><use href="#i-check"/></svg>Salmonella</div>
           <div><svg class="i"><use href="#i-check"/></svg>Ash &amp; volatile oil</div>
         </div>
-        <h3 class="sub-h" style="margin-top:26px">Registrations</h3>
-        <dl class="info" style="margin-top:12px">
+        <h3 class="sub-h rv" style="margin-top:30px">Registrations</h3>
+        <dl class="info rv">
           <div><dt>FSSAI</dt><dd>Licence No. XXXXXXXXXXXXXX</dd></div>
           <div><dt>IEC</dt><dd>XXXXXXXXXX</dd></div>
           <div><dt>Spices Board</dt><dd>RCMC No. XXXXXXXX</dd></div>
@@ -343,58 +477,63 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </section>
 
-<section id="export" class="band panel">
+<section id="export" class="sheet night">
   <div class="wrap">
-    <p class="eyebrow">Export &amp; logistics</p>
-    <h2>Door to port, handled</h2>
-    <div class="two" style="margin-top:22px;align-items:center">
-      <div class="pic" data-label="Container port" style="--c1:#2a6f9a;--c2:#0b2f4a" id="exportPic"></div>
+    <div class="two" style="margin-top:0;align-items:center">
       <div>
-        <p class="lead" style="margin-top:0">We load 20 ft and 40 ft containers and also ship part loads. Terms, ports and documents are agreed before the order is confirmed.</p>
-        <dl class="info">
+        <p class="eyebrow rv">Export &amp; logistics</p>
+        <h2 class="rv">Farm gate to your port, handled</h2>
+        <p class="lead rv">We load 20 ft and 40 ft containers and ship part loads too. Terms, ports and documents are agreed before the order is confirmed.</p>
+        <div class="route rv" aria-hidden="true">
+          <div class="rt-node"><span></span>Mundra</div>
+          <div class="rt-line"><i class="ship"></i></div>
+          <div class="rt-node"><span></span>Your port</div>
+        </div>
+        <dl class="info rv">
           <div><dt>Terms</dt><dd>FOB, CFR, CIF</dd></div>
           <div><dt>Ports</dt><dd>Mundra, Nhava Sheva (JNPT), Tuticorin</dd></div>
           <div><dt>Loads</dt><dd>20 ft, 40 ft FCL. LCL on request</dd></div>
           <div><dt>Payment</dt><dd>T/T advance, L/C at sight</dd></div>
           <div><dt>Documents</dt><dd>Invoice, packing list, COO, phytosanitary, fumigation certificate, B/L</dd></div>
         </dl>
-        <p class="eyebrow" style="margin-top:20px">We ship to</p>
-        <div class="chips">
+        <p class="eyebrow rv" style="margin-top:26px">We ship to</p>
+        <div class="chips rv">
           <span class="chip">UAE</span><span class="chip">Saudi Arabia</span><span class="chip">USA</span><span class="chip">United Kingdom</span><span class="chip">Germany</span><span class="chip">Netherlands</span><span class="chip">Singapore</span><span class="chip">Malaysia</span><span class="chip">Australia</span>
         </div>
       </div>
+      <div class="pic rv" data-label="Container port" id="exportPic"></div>
     </div>
   </div>
 </section>
 
-<section id="about" class="band about">
+<section id="about" class="sheet cream about">
   <div class="wrap">
     <div class="two" style="margin-top:0;align-items:center">
       <div>
-        <p class="eyebrow">About us</p>
-        <h2>An import-export house built on repeat buyers</h2>
-        <p>Shree Harsiddh Traders supplies Indian whole spices, powders and seeds to importers, packers and wholesalers abroad, and brings in selected spices such as cloves from origin countries for the Indian market.</p>
-        <p>We keep the process simple: clear specifications, honest samples, steady quality and shipping dates that hold.</p>
-        <div class="stats">
-          <div><b>12+</b><span>Years in trade</span></div>
-          <div><b>25+</b><span>Countries</span></div>
-          <div><b>1,000 MT</b><span>Monthly capacity</span></div>
+        <p class="eyebrow rv">About us</p>
+        <h2 class="rv">An import-export house built on repeat buyers</h2>
+        <p class="t rv">Shree Harsiddh Traders supplies Indian whole spices, powders and seeds to importers, packers and wholesalers abroad. We also bring in selected spices such as cloves from origin countries for the Indian market.</p>
+        <p class="t rv">We keep it simple: clear specifications, honest samples, steady quality and shipping dates that hold.</p>
+        <div class="stats rv">
+          <div><b data-count="12" data-suf="+">12+</b><span>Years in trade</span></div>
+          <div><b data-count="25" data-suf="+">25+</b><span>Countries</span></div>
+          <div><b data-count="500" data-suf="+">500+</b><span>Shipments</span></div>
         </div>
       </div>
-      <div class="pic" data-label="Our warehouse" style="--c1:#6e9a4a;--c2:#2d4d1a" id="aboutPic"></div>
+      <div class="pic a rv" data-label="Our warehouse" id="aboutPic"></div>
     </div>
-    <h2 style="font-size:26px;margin-top:44px">Gallery</h2>
+    <h3 class="rv" style="font-size:28px;margin-top:64px">From the field to the dock</h3>
     <div class="gal" id="gal"></div>
   </div>
 </section>
 
-<section id="contact" class="band panel">
+<section id="contact" class="sheet sandbg">
   <div class="wrap">
-    <p class="eyebrow">Enquiry</p>
-    <h2>Get a quote or a free sample</h2>
-    <p class="lead">Tell us the product and quantity. We reply with price, packing and lead time, usually within one working day.</p>
+    <p class="eyebrow rv">Enquiry</p>
+    <h2 class="rv">Get a quote or a free sample</h2>
+    <p class="lead rv">Tell us the product and quantity. We reply with price, packing and lead time, usually within one working day.</p>
     <div class="two">
-      <form class="enq" id="enq" novalidate>
+      <form class="enq rv" id="enq" novalidate>
         <div class="f2">
           <label for="f-name">Your name<input id="f-name" required autocomplete="name"></label>
           <label for="f-co">Company<input id="f-co" autocomplete="organization"></label>
@@ -411,7 +550,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <button class="btn" type="submit"><svg class="i"><use href="#i-chat"/></svg>Prepare enquiry</button>
         <div class="result" id="result" hidden></div>
       </form>
-      <div class="contact">
+      <div class="contact rv">
         <dl class="info">
           <div><dt>Phone</dt><dd>+91 XXXXX XXXXX</dd></div>
           <div><dt>WhatsApp</dt><dd>+91 XXXXX XXXXX</dd></div>
@@ -419,17 +558,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
           <div><dt>Address</dt><dd>Office / warehouse address, City, State, India</dd></div>
           <div><dt>Hours</dt><dd>Mon to Sat, 10:00 to 19:00 IST</dd></div>
         </dl>
-        <p class="note">Enquiries open in WhatsApp so you can review the message before you send it.</p>
+        <p class="fine">Your enquiry opens in WhatsApp so you can review the message before sending it.</p>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <span>&copy; Shree Harsiddh Traders. All rights reserved.</span>
-    <span>Preview with sample content. Photos from Unsplash.</span>
+    <p class="big">Let's ship your next container.</p>
+    <div class="row">
+      <span>&copy; Shree Harsiddh Traders. All rights reserved.</span>
+      <span>Preview with sample content. Photos from Unsplash.</span>
+    </div>
   </div>
 </footer>
 
@@ -464,44 +606,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 </aside>
 
 <script>
-/* ---- settings: put the real WhatsApp number here, digits only with country code, e.g. "919876543210" ---- */
+/* ---- put the real WhatsApp number here: digits only with country code, e.g. "919876543210" ---- */
 const WA_NUMBER = "";
 
 const U = id => "https://unsplash.com/photos/" + id + "/download?force=true&w=900";
 const CATS = [["all","All"],["whole","Whole spices"],["powders","Powders"],["seeds","Seeds"],["blends","Blends"]];
 const P = [
- {id:"turmeric",name:"Turmeric Powder",local:"Haldi",cat:"powders",origin:"Erode, Tamil Nadu",grade:"3-4% curcumin",form:"Fine powder, 60-80 mesh",pack:"25 kg PP bags, 50 kg jute bags",moq:"5 MT",shelf:"18 months",spec:"Moisture 10% max, bright yellow, Sudan dye free",photo:"eFwOKxmByEc",c:["#e0a30c","#9a5a00"],desc:"Deep yellow powder ground from polished fingers. Popular with packers and food manufacturers."},
- {id:"chilli",name:"Red Chilli Whole",local:"Teja S17",cat:"whole",origin:"Guntur, Andhra Pradesh",grade:"35-40k SHU",form:"Whole dried, stem on or off",pack:"25 kg bags, 10 kg cartons",moq:"10 MT",shelf:"12 months",spec:"Moisture 10% max, ASTA 40-60",photo:"Ogj0hBquAyw",c:["#d03a2c","#7d1a14"],desc:"Hot, bright red chillies with thin skin. Machine cleaned and graded, stems removed on request."},
- {id:"byadgi",name:"Byadgi Chilli Powder",local:"Kashmiri type",cat:"powders",origin:"Byadgi, Karnataka",grade:"ASTA 100-120",form:"Powder, 40-60 mesh",pack:"20 kg, 25 kg bags",moq:"5 MT",shelf:"12 months",spec:"Mild heat, deep red colour, steam sterilised on request",photo:"Mai-IrusVko",c:["#b8301f","#6b1209"],desc:"Mild heat with a rich red colour. Chosen for tandoori marinades and ready-mix masalas."},
- {id:"cumin",name:"Cumin Seeds",local:"Jeera",cat:"seeds",origin:"Unjha, Gujarat",grade:"99% / 99.5%",form:"Whole seeds, machine cleaned",pack:"25 kg PP bags, 30 kg jute",moq:"5 MT",shelf:"12 months",spec:"Singapore 99%, Europe 99.5%, moisture 9% max",photo:"TmbqafzESvM",c:["#9a7a45","#4f3a1c"],desc:"Aromatic cumin with high volatile oil. Available in Singapore and Europe quality."},
- {id:"coriander",name:"Coriander Seeds",local:"Dhaniya",cat:"seeds",origin:"Kota, Rajasthan",grade:"Eagle / Scooter",form:"Whole seeds or split",pack:"25 kg, 40 kg bags",moq:"10 MT",shelf:"12 months",spec:"Purity 98%, moisture 9% max",photo:"aXN6AOiwjtA",c:["#b99a4e","#6e5522"],desc:"Light green to golden seeds with a fresh citrus note. Whole or ground to your mesh."},
- {id:"fennel",name:"Fennel Seeds",local:"Saunf",cat:"seeds",origin:"Mehsana, Gujarat",grade:"Green / Lucknowi",form:"Whole seeds",pack:"25 kg bags",moq:"5 MT",shelf:"12 months",spec:"Purity 98-99%, moisture 10% max",photo:"V0xp-dTS3z0",c:["#8aa05a","#46592a"],desc:"Sweet, green seeds used in mouth fresheners, pickles and spice blends."},
- {id:"pepper",name:"Black Pepper",local:"Kali Mirch",cat:"whole",origin:"Wayanad, Kerala",grade:"MG1, 550 g/l",form:"Whole peppercorns",pack:"25 kg, 50 kg bags",moq:"5 MT",shelf:"24 months",spec:"Moisture 12% max, light berries 2% max",photo:"oMX8ae2Scmo",c:["#4a4a4a","#171717"],desc:"Malabar style black pepper, sun dried and double cleaned. Steam sterilised on request."},
- {id:"cardamom",name:"Green Cardamom",local:"Elaichi",cat:"whole",origin:"Idukki, Kerala",grade:"6-8 mm",form:"Whole pods",pack:"5 kg, 10 kg boxes",moq:"1 MT",shelf:"12 months",spec:"Colour green, moisture 10% max",photo:"dZIs-KaRdu8",c:["#6e9a4a","#35591f"],desc:"Plump green pods with strong aroma. Graded by size and colour."},
- {id:"cinnamon",name:"Cassia Cinnamon",local:"Dalchini",cat:"whole",origin:"Kerala &amp; North East India",grade:"Cut 8 cm / Broken",form:"Sticks, quills, broken",pack:"10 kg, 20 kg cartons",moq:"2 MT",shelf:"24 months",spec:"Moisture 12% max, oil 1% min",photo:"6LTAljmu2cY",c:["#a05a32","#5a2c14"],desc:"Cassia bark in cut sticks or broken pieces. Strong, sweet flavour for baking and masala."},
- {id:"cloves",name:"Cloves",local:"Laung",cat:"whole",origin:"Imported: Zanzibar, Madagascar",grade:"Hand picked",form:"Whole buds",pack:"25 kg bags",moq:"2 MT",shelf:"24 months",spec:"Headless 2% max, oil 15% min",photo:"uaHShoIDGeo",c:["#6a4130","#2f1a12"],desc:"Imported cloves, sorted for size and colour. Available for domestic and re-export orders."},
- {id:"fenugreek",name:"Fenugreek Seeds",local:"Methi",cat:"seeds",origin:"Sikar, Rajasthan",grade:"Bold, 99%",form:"Whole seeds",pack:"25 kg, 50 kg bags",moq:"10 MT",shelf:"18 months",spec:"Purity 99%, moisture 9% max",photo:"5S2XkxLx3U4",c:["#c08a2b","#7a5210"],desc:"Golden-yellow seeds with a bitter-sweet taste. Used in curry powders and pickles."},
- {id:"garam",name:"Garam Masala Blend",local:"Custom blend",cat:"blends",origin:"Blended in India",grade:"Private label",form:"Powder or coarse",pack:"1 kg to 25 kg, retail pouches",moq:"1 MT",shelf:"12 months",spec:"Recipe to your specification, steam sterilised",photo:"1VTEK-sA8w8",c:["#9a4b2a","#4f1f0e"],desc:"Ready masala blends made to your recipe. Private label packing for retail and food service."}
+ {id:"turmeric",name:"Turmeric Powder",local:"Haldi",cat:"powders",origin:"Erode, Tamil Nadu",grade:"3-4% curcumin",form:"Fine powder, 60-80 mesh",pack:"25 kg PP bags, 50 kg jute bags",moq:"5 MT",shelf:"18 months",spec:"Moisture 10% max, bright yellow, Sudan dye free",photo:"eFwOKxmByEc",c:["#E0A30C","#9A5A00"],desc:"Deep yellow powder ground from polished fingers. Popular with packers and food manufacturers."},
+ {id:"chilli",name:"Red Chilli Whole",local:"Teja S17",cat:"whole",origin:"Guntur, Andhra Pradesh",grade:"35-40k SHU",form:"Whole dried, stem on or off",pack:"25 kg bags, 10 kg cartons",moq:"10 MT",shelf:"12 months",spec:"Moisture 10% max, ASTA 40-60",photo:"Ogj0hBquAyw",c:["#D03A2C","#7D1A14"],desc:"Hot, bright red chillies with thin skin. Machine cleaned and graded, stems removed on request."},
+ {id:"byadgi",name:"Byadgi Chilli Powder",local:"Kashmiri type",cat:"powders",origin:"Byadgi, Karnataka",grade:"ASTA 100-120",form:"Powder, 40-60 mesh",pack:"20 kg, 25 kg bags",moq:"5 MT",shelf:"12 months",spec:"Mild heat, deep red colour, steam sterilised on request",photo:"Mai-IrusVko",c:["#B8301F","#6B1209"],desc:"Mild heat with a rich red colour. Chosen for tandoori marinades and ready-mix masalas."},
+ {id:"cumin",name:"Cumin Seeds",local:"Jeera",cat:"seeds",origin:"Unjha, Gujarat",grade:"99% / 99.5%",form:"Whole seeds, machine cleaned",pack:"25 kg PP bags, 30 kg jute",moq:"5 MT",shelf:"12 months",spec:"Singapore 99%, Europe 99.5%, moisture 9% max",photo:"TmbqafzESvM",c:["#9A7A45","#4F3A1C"],desc:"Aromatic cumin with high volatile oil. Available in Singapore and Europe quality."},
+ {id:"coriander",name:"Coriander Seeds",local:"Dhaniya",cat:"seeds",origin:"Kota, Rajasthan",grade:"Eagle / Scooter",form:"Whole seeds or split",pack:"25 kg, 40 kg bags",moq:"10 MT",shelf:"12 months",spec:"Purity 98%, moisture 9% max",photo:"aXN6AOiwjtA",c:["#B99A4E","#6E5522"],desc:"Light green to golden seeds with a fresh citrus note. Whole or ground to your mesh."},
+ {id:"fennel",name:"Fennel Seeds",local:"Saunf",cat:"seeds",origin:"Mehsana, Gujarat",grade:"Green / Lucknowi",form:"Whole seeds",pack:"25 kg bags",moq:"5 MT",shelf:"12 months",spec:"Purity 98-99%, moisture 10% max",photo:"V0xp-dTS3z0",c:["#8AA05A","#46592A"],desc:"Sweet, green seeds used in mouth fresheners, pickles and spice blends."},
+ {id:"pepper",name:"Black Pepper",local:"Kali Mirch",cat:"whole",origin:"Wayanad, Kerala",grade:"MG1, 550 g/l",form:"Whole peppercorns",pack:"25 kg, 50 kg bags",moq:"5 MT",shelf:"24 months",spec:"Moisture 12% max, light berries 2% max",photo:"oMX8ae2Scmo",c:["#4A4A4A","#171717"],desc:"Malabar style black pepper, sun dried and double cleaned. Steam sterilised on request."},
+ {id:"cardamom",name:"Green Cardamom",local:"Elaichi",cat:"whole",origin:"Idukki, Kerala",grade:"6-8 mm",form:"Whole pods",pack:"5 kg, 10 kg boxes",moq:"1 MT",shelf:"12 months",spec:"Colour green, moisture 10% max",photo:"dZIs-KaRdu8",c:["#6E9A4A","#35591F"],desc:"Plump green pods with strong aroma. Graded by size and colour."},
+ {id:"cinnamon",name:"Cassia Cinnamon",local:"Dalchini",cat:"whole",origin:"Kerala &amp; North East India",grade:"Cut 8 cm / Broken",form:"Sticks, quills, broken",pack:"10 kg, 20 kg cartons",moq:"2 MT",shelf:"24 months",spec:"Moisture 12% max, oil 1% min",photo:"6LTAljmu2cY",c:["#A05A32","#5A2C14"],desc:"Cassia bark in cut sticks or broken pieces. Strong, sweet flavour for baking and masala."},
+ {id:"cloves",name:"Cloves",local:"Laung",cat:"whole",origin:"Imported: Zanzibar, Madagascar",grade:"Hand picked",form:"Whole buds",pack:"25 kg bags",moq:"2 MT",shelf:"24 months",spec:"Headless 2% max, oil 15% min",photo:"uaHShoIDGeo",c:["#6A4130","#2F1A12"],desc:"Imported cloves, sorted for size and colour. Available for domestic and re-export orders."},
+ {id:"fenugreek",name:"Fenugreek Seeds",local:"Methi",cat:"seeds",origin:"Sikar, Rajasthan",grade:"Bold, 99%",form:"Whole seeds",pack:"25 kg, 50 kg bags",moq:"10 MT",shelf:"18 months",spec:"Purity 99%, moisture 9% max",photo:"5S2XkxLx3U4",c:["#C08A2B","#7A5210"],desc:"Golden-yellow seeds with a bitter-sweet taste. Used in curry powders and pickles."},
+ {id:"garam",name:"Garam Masala Blend",local:"Custom blend",cat:"blends",origin:"Blended in India",grade:"Private label",form:"Powder or coarse",pack:"1 kg to 25 kg, retail pouches",moq:"1 MT",shelf:"12 months",spec:"Recipe to your specification, steam sterilised",photo:"1VTEK-sA8w8",c:["#9A4B2A","#4F1F0E"],desc:"Ready masala blends made to your recipe. Private label packing for retail and food service."}
 ];
-const GAL = [["2w42JGUOuLs","Spice market","#c9842b","#6b3d0c"],["8iU3wtMJEcI","Sourcing","#c0452e","#6b1b10"],["NMF5sEaHUmo","Bulk sacks","#9a7a45","#4f3a1c"],["IPMhOu5d3XA","Grading","#6e9a4a","#35591f"],["A0IOJ34brD0","Container yard","#2a6f9a","#0b2f4a"],["4ZornyPnGlA","Shipping","#2a6f9a","#0b2f4a"]];
+const GAL = [["2w42JGUOuLs","Spice market","#C9842B","#6B3D0C"],["8iU3wtMJEcI","Sourcing","#C0452E","#6B1B10"],["NMF5sEaHUmo","Bulk sacks","#9A7A45","#4F3A1C"],["IPMhOu5d3XA","Grading","#6E9A4A","#35591F"],["A0IOJ34brD0","Container yard","#2A6F9A","#0B2F4A"]];
 
 const $ = s => document.querySelector(s);
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 function pic(el, photo, label, c1, c2){
   el.dataset.label = label; el.style.setProperty("--c1", c1); el.style.setProperty("--c2", c2);
   const img = new Image(); img.alt = label; img.loading = "lazy"; img.decoding = "async";
   img.onload = () => img.classList.add("ok"); img.onerror = () => img.remove();
   img.src = U(photo); el.appendChild(img);
 }
-function picHTML(p){ return '<div class="pic" data-id="'+p.id+'"></div>'; }
 
-/* hero / export / about / gallery pictures */
-pic($("#heroPic"),"XeHV9a4ArdA","Spices","#e0a30c","#8a4a00");
-pic($("#exportPic"),"w8VfTO3TGs8","Container port","#2a6f9a","#0b2f4a");
-pic($("#aboutPic"),"NPrWYa69Mz0","Our warehouse","#6e9a4a","#2d4d1a");
-$("#gal").innerHTML = GAL.map((g,i)=>'<figure><div class="pic" data-g="'+i+'"></div><figcaption>'+g[1]+'</figcaption></figure>').join("");
+/* static pictures */
+pic($("#heroPic"),"XeHV9a4ArdA","","#E0A30C","#8A4A00");
+pic($("#orb1"),"TmbqafzESvM","","#9A7A45","#4F3A1C");
+pic($("#orb2"),"Ogj0hBquAyw","","#D03A2C","#7D1A14");
+pic($("#orb3"),"dZIs-KaRdu8","","#6E9A4A","#35591F");
+pic($("#exportPic"),"w8VfTO3TGs8","Container port","#2A6F9A","#0B2F4A");
+pic($("#aboutPic"),"NPrWYa69Mz0","Our warehouse","#6E9A4A","#2D4D1A");
+$("#gal").innerHTML = GAL.map((g,i)=>'<figure class="rv"><div class="pic" data-g="'+i+'"></div><figcaption>'+g[1]+'</figcaption></figure>').join("");
 GAL.forEach((g,i)=>pic($('[data-g="'+i+'"]'), g[0], g[1], g[2], g[3]));
 
-/* product list */
+/* ticker */
+const group = '<div class="grp">' + P.map(p => '<span>'+p.name.replace(/ (Powder|Whole)$/,"")+' &middot; '+p.local+'</span>').join("") + '</div>';
+$("#track").innerHTML = group + group;
+
+/* products */
 let cat = "all";
 $("#cats").innerHTML = CATS.map(c=>'<button data-c="'+c[0]+'" aria-pressed="'+(c[0]==="all")+'">'+c[1]+'</button>').join("");
 $("#f-prod").innerHTML = P.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join("") + '<option value="other">Other product</option>';
@@ -510,17 +659,15 @@ function render(){
   const q = $("#q").value.trim().toLowerCase();
   const list = P.filter(p => (cat==="all"||p.cat===cat) && (p.name+" "+p.local+" "+p.origin).toLowerCase().includes(q));
   if(!list.length){
-    $("#grid").innerHTML = '<div class="empty"><b>No product found</b><p class="lead" style="margin:6px auto 0">We source on request. Tell us what you need.</p><a class="btn" href="#contact">Send your requirement</a></div>';
+    $("#grid").innerHTML = '<div class="empty"><h3>No product found</h3><p class="lead" style="margin:8px auto 0">We source on request. Tell us what you need.</p><a class="btn" href="#contact">Send your requirement</a></div>';
     return;
   }
-  $("#grid").innerHTML = list.map(p =>
-    '<button class="card" data-id="'+p.id+'" aria-label="'+p.name+' details">'+picHTML(p)+
-    '<div class="body"><div class="r1"><h3>'+p.name+'</h3></div>'+
-    '<p class="sub">'+p.origin+'</p>'+
-    '<div class="r1" style="margin-top:2px"><span class="grade">'+p.grade+'</span></div>'+
-    '<div class="r2"><span class="q">Get quote</span><span class="moq"><svg class="i" style="width:14px;height:14px"><use href="#i-box"/></svg>MOQ '+p.moq+'</span></div></div></button>'
+  $("#grid").innerHTML = list.map((p,i) =>
+    '<button class="card" style="--i:'+i+'" data-id="'+p.id+'" aria-label="'+p.name+' details"><div class="pic" data-id="'+p.id+'"></div>'+
+    '<div class="body"><h3>'+p.name+'</h3><p class="sub">'+p.origin+'</p><span class="grade">'+p.grade+'</span>'+
+    '<div class="r2"><span class="q">Get quote <svg class="i"><use href="#i-arrow"/></svg></span><span class="moq">MOQ '+p.moq+'</span></div></div></button>'
   ).join("");
-  list.forEach(p => { const el = $('#grid .pic[data-id="'+p.id+'"]'); pic(el,p.photo,p.name,p.c[0],p.c[1]); });
+  list.forEach(p => pic($('#grid .pic[data-id="'+p.id+'"]'), p.photo, p.name, p.c[0], p.c[1]));
 }
 $("#cats").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
@@ -531,7 +678,7 @@ $("#cats").addEventListener("click", e => {
 $("#q").addEventListener("input", render);
 render();
 
-/* detail drawer */
+/* drawer */
 let current = null, lastFocus = null;
 function openProduct(id){
   const p = P.find(x => x.id===id); if(!p) return;
@@ -540,12 +687,12 @@ function openProduct(id){
   $("#d-name").innerHTML = p.name; $("#d-local").innerHTML = p.local+" &middot; "+p.origin;
   $("#d-grade").textContent = p.grade; $("#d-desc").textContent = p.desc;
   const rows = [["Origin",p.origin],["Grade",p.grade],["Form",p.form],["Specification",p.spec],["Packing",p.pack],["Min. order",p.moq],["Shelf life",p.shelf]];
-  $("#d-specs").innerHTML = rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join("");
+  $("#d-specs").innerHTML = rows.map((r,i)=>'<div style="--i:'+i+'"><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join("");
   const more = P.filter(x => x.id!==p.id).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,6);
   $("#d-rail").innerHTML = more.map(m=>'<button data-more="'+m.id+'"><div class="pic" data-r="'+m.id+'"></div><span>'+m.name+'</span></button>').join("");
   more.forEach(m => pic($('#d-rail [data-r="'+m.id+'"]'), m.photo, m.name, m.c[0], m.c[1]));
   document.body.classList.add("open"); $("#drawer").setAttribute("aria-hidden","false");
-  $("#drawer").scrollTop = 0; setTimeout(()=>$("#d-close").focus(), 50);
+  $("#drawer").scrollTop = 0; setTimeout(()=>$("#d-close").focus(), 60);
 }
 function closeProduct(){
   document.body.classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true");
@@ -554,7 +701,7 @@ function closeProduct(){
 function enquire(need){
   if(current){ $("#f-prod").value = current.id; }
   $("#f-need").value = need; closeProduct();
-  setTimeout(()=>{ $("#contact").scrollIntoView(); $("#f-name").focus({preventScroll:true}); }, 380);
+  setTimeout(()=>{ $("#contact").scrollIntoView(); $("#f-name").focus({preventScroll:true}); }, 420);
 }
 $("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if(c) openProduct(c.dataset.id); });
 $("#d-rail").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if(b) openProduct(b.dataset.more); });
@@ -583,15 +730,36 @@ $("#enq").addEventListener("submit", e => {
     $("#f-msg").value.trim() ? "Message: " + $("#f-msg").value.trim() : ""
   ].filter(Boolean).join("\n");
   const r = $("#result"); r.hidden = false;
-  r.innerHTML = "<b>Your enquiry is ready</b><pre></pre><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"" + waLink(lines) + "\"><svg class=\"i\"><use href=\"#i-chat\"/></svg>Open in WhatsApp</a><span class=\"note\">It is not sent until you press send in WhatsApp.</span>";
+  r.innerHTML = "<b>Your enquiry is ready</b><pre></pre><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"" + waLink(lines) + "\"><svg class=\"i\"><use href=\"#i-chat\"/></svg>Open in WhatsApp</a><span class=\"note2\">It is not sent until you press send in WhatsApp.</span>";
   r.querySelector("pre").textContent = lines;
   r.scrollIntoView({block:"nearest"});
 });
 
-/* active section in the nav */
+/* header shadow after scroll */
+const top_ = $("#top");
+const onScroll = () => top_.classList.toggle("scrolled", scrollY > 12);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* active section in nav */
 const links = document.querySelectorAll("[data-s]");
 const io = new IntersectionObserver(es => {
   es.forEach(en => { if(en.isIntersecting){ links.forEach(a => a.classList.toggle("on", a.dataset.s===en.target.id)); } });
 }, {rootMargin:"-45% 0px -50% 0px"});
 ["home","products","quality","export","about","contact"].forEach(id => io.observe(document.getElementById(id)));
+
+/* count-up numbers */
+if(!still){
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const end = +el.dataset.count, suf = el.dataset.suf || "";
+    const o = new IntersectionObserver(([en]) => {
+      if(!en.isIntersecting) return; o.disconnect();
+      const t0 = performance.now(), d = 1500;
+      const step = t => { const k = Math.min(1,(t-t0)/d); el.textContent = Math.round(end*(1-Math.pow(1-k,3))).toLocaleString("en-IN")+suf; if(k<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, {threshold:.6});
+    o.observe(el);
+  });
+}
 </script>
+</body>
+</html>
